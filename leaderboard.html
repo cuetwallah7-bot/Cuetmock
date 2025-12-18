@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CUET Mock Test - Leaderboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-left">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/NTA_Logo.svg/2560px-NTA_Logo.svg.png" 
+                     alt="NTA Logo" class="nta-logo">
+                <h1>CUET Mock Test - Leaderboard</h1>
+            </div>
+            <div class="header-right">
+                <div class="clock">
+                    <i class="fas fa-clock"></i>
+                    <span id="current-time"></span>
+                </div>
+                <button class="btn-primary" onclick="window.location.href='index.html'">
+                    <i class="fas fa-home"></i> Home
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Leaderboard Header -->
+            <div class="leaderboard-header">
+                <div class="header-stats">
+                    <div class="stat-card">
+                        <i class="fas fa-users"></i>
+                        <div>
+                            <h3 id="total-candidates">0</h3>
+                            <p>Total Candidates</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-chart-line"></i>
+                        <div>
+                            <h3 id="avg-score">0</h3>
+                            <p>Average Score</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-trophy"></i>
+                        <div>
+                            <h3 id="top-score">0</h3>
+                            <p>Top Score</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-calendar-alt"></i>
+                        <div>
+                            <h3 id="tests-today">0</h3>
+                            <p>Tests Today</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="filter-controls">
+                    <div class="filter-group">
+                        <label for="time-filter"><i class="fas fa-filter"></i> Time Period:</label>
+                        <select id="time-filter" onchange="filterLeaderboard()">
+                            <option value="all">All Time</option>
+                            <option value="today">Today</option>
+                            <option value="week">This Week</option>
+                            <option value="month">This Month</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label for="subject-filter"><i class="fas fa-book"></i> Subject:</label>
+                        <select id="subject-filter" onchange="filterLeaderboard()">
+                            <option value="all">All Subjects</option>
+                            <option value="GENAPT">General Aptitude</option>
+                            <option value="DOMAIN1">Domain 1</option>
+                            <option value="DOMAIN2">Domain 2</option>
+                        </select>
+                    </div>
+                    
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="search-input" placeholder="Search candidate..." 
+                               oninput="searchCandidates()">
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Leaderboard Table -->
+            <div class="leaderboard-table-container">
+                <div class="table-header">
+                    <h3><i class="fas fa-ranking-star"></i> Top Performers</h3>
+                    <button class="btn-outline" onclick="refreshLeaderboard()">
+                        <i class="fas fa-sync-alt"></i> Refresh
+                    </button>
+                </div>
+                
+                <div class="table-responsive">
+                    <table class="leaderboard-table">
+                        <thead>
+                            <tr>
+                                <th>Rank</th>
+                                <th>Candidate</th>
+                                <th>Total Score</th>
+                                <th>Percentile</th>
+                                <th>General Aptitude</th>
+                                <th>Domain 1</th>
+                                <th>Domain 2</th>
+                                <th>Test Date</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="leaderboard-body">
+                            <!-- Filled by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="table-footer">
+                    <div class="pagination">
+                        <button class="btn-icon" id="prev-page" onclick="changePage(-1)">
+                            <i class="fas fa-chevron-left"></i>
+                        </button>
+                        <span id="page-info">Page 1 of 1</span>
+                        <button class="btn-icon" id="next-page" onclick="changePage(1)">
+                            <i class="fas fa-chevron-right"></i>
+                        </button>
+                    </div>
+                    <div class="results-count">
+                        Showing <span id="showing-count">0</span> of <span id="total-count">0</span> results
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Your Position -->
+            <div class="your-position-card">
+                <h3><i class="fas fa-user-graduate"></i> Your Position</h3>
+                <div id="your-position">
+                    <div class="loading">Loading your position...</div>
+                </div>
+            </div>
+            
+            <!-- Top 3 Winners -->
+            <div class="winners-section">
+                <h3><i class="fas fa-crown"></i> Top 3 Performers</h3>
+                <div class="winners-container" id="top-winners">
+                    <!-- Filled by JavaScript -->
+                </div>
+            </div>
+            
+            <!-- Performance Chart -->
+            <div class="chart-section">
+                <div class="chart-card">
+                    <h3><i class="fas fa-chart-bar"></i> Score Distribution</h3>
+                    <div class="chart-container">
+                        <canvas id="scoreDistributionChart"></canvas>
+                    </div>
+                </div>
+                
+                <div class="chart-card">
+                    <h3><i class="fas fa-chart-pie"></i> Subject-wise Top Scores</h3>
+                    <div class="chart-container">
+                        <canvas id="subjectChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </main>
+        
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4><i class="fas fa-info-circle"></i> About Leaderboard</h4>
+                    <p>The leaderboard is updated in real-time. Rankings are based on total scores.</p>
+                </div>
+                <div class="footer-section">
+                    <h4><i class="fas fa-history"></i> Last Updated</h4>
+                    <p id="last-updated">Loading...</p>
+                </div>
+            </div>
+            <p class="copyright">© 2024 National Testing Agency. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        let leaderboardData = [];
+        let filteredData = [];
+        let currentPage = 1;
+        const pageSize = 20;
+        let scoreChart = null;
+        let subjectChart = null;
+
+        // Initialize leaderboard
+        async function initializeLeaderboard() {
+            await loadLeaderboard();
+            loadYourPosition();
+            updateTime();
+            setInterval(updateTime, 1000);
+            setInterval(refreshLeaderboard, 30000); // Auto-refresh every 30 seconds
+        }
+
+        // Load leaderboard data
+        async function loadLeaderboard() {
+            try {
+                const response = await fetch(API_URL + '?action=getLeaderboard');
+                const data = await response.json();
+                
+                if (data.success) {
+                    leaderboardData = data.leaderboard || [];
+                    filteredData = [...leaderboardData];
+                    
+                    // Update statistics
+                    updateStatistics();
+                    
+                    // Render table
+                    renderTable();
+                    
+                    // Update last updated time
+                    document.getElementById('last-updated').textContent = 
+                        new Date().toLocaleTimeString('en-IN');
+                    
+                    // Create charts
+                    createCharts();
+                } else {
+                    console.error('Failed to load leaderboard:', data.message);
+                }
+            } catch (error) {
+                console.error('Error loading leaderboard:', error);
+                document.getElementById('leaderboard-body').innerHTML = `
+                    <tr>
+                        <td colspan="9" class="error-message">
+                            <i class="fas fa-exclamation-triangle"></i>
+                            Failed to load leaderboard. Please try again.
+                        </td>
+                    </tr>
+                `;
+            }
+        }
+
+        // Update statistics
+        function updateStatistics() {
+            if (leaderboardData.length === 0) return;
+            
+            // Total candidates
+            document.getElementById('total-candidates').textContent = 
+                leaderboardData.length.toLocaleString();
+            
+            // Average score
+            const avgScore = Math.round(
+                leaderboardData.reduce((sum, item) => sum + (parseInt(item.TotalScore) || 0), 0) / 
+                leaderboardData.length
+            );
+            document.getElementById('avg-score').textContent = avgScore;
+            
+            // Top score
+            const topScore = Math.max(...leaderboardData.map(item => parseInt(item.TotalScore) || 0));
+            document.getElementById('top-score').textContent = topScore;
+            
+            // Tests today (simplified)
+            const today = new Date().toLocaleDateString('en-IN');
+            const testsToday = leaderboardData.filter(item => {
+                const testDate = new Date(item.TestDate).toLocaleDateString('en-IN');
+                return testDate === today;
+            }).length;
+            document.getElementById('tests-today').textContent = testsToday;
+        }
+
+        // Render table
+        function renderTable() {
+            const startIndex = (currentPage - 1) * pageSize;
+            const endIndex = startIndex + pageSize;
+            const pageData = filteredData.slice(startIndex, endIndex);
+            
+            const tbody = document.getElementById('leaderboard-body');
+            
+            if (pageData.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="9" class="no-data">
+                            <i class="fas fa-search"></i>
+                            No candidates found matching your criteria.
+                        </td>
+                    </tr>
+                `;
+            } else {
+                tbody.innerHTML = pageData.map((item, index) => {
+                    const rank = startIndex + index + 1;
+                    const percentile = parseFloat(item.Percentile || 0).toFixed(2);
+                    
+                    return `
+                        <tr class="${getRowClass(rank)}">
+                            <td class="rank-cell">
+                                <span class="rank-badge ${getRankClass(rank)}">${rank}</span>
+                            </td>
+                            <td class="candidate-cell">
+                                <div class="candidate-info">
+                                    <div class="candidate-name">${item.CandidateName || 'Unknown'}</div>
+                                    <div class="candidate-id">ID: ${getCandidateId(item)}</div>
+                                </div>
+                            </td>
+                            <td class="score-cell">
+                                <span class="score-value">${item.TotalScore || 0}</span>
+                            </td>
+                            <td class="percentile-cell">
+                                <span class="percentile-value">${percentile}%</span>
+                            </td>
+                            <td class="subject-score">
+                                ${item.GeneralAptitude_Score || 0}
+                            </td>
+                            <td class="subject-score">
+                                ${item.Domain1_Score || 0}
+                            </td>
+                            <td class="subject-score">
+                                ${item.Domain2_Score || 0}
+                            </td>
+                            <td class="date-cell">
+                                ${formatDate(item.TestDate)}
+                            </td>
+                            <td class="actions-cell">
+                                <button class="btn-icon small" onclick="viewDetails('${getCandidateId(item)}')" 
+                                        title="View Details">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                                <button class="btn-icon small" onclick="compareWithMe('${getCandidateId(item)}')" 
+                                        title="Compare">
+                                    <i class="fas fa-balance-scale"></i>
+                                </button>
+                            </td>
+                        </tr>
+                    `;
+                }).join('');
+            }
+            
+            // Update pagination info
+            updatePagination();
+        }
+
+        // Get candidate ID from item
+        function getCandidateId(item) {
+            // Extract candidate ID from the data structure
+            // This might need adjustment based on actual data structure
+            return item.CandidateID || item.candidateId || 'N/A';
+        }
+
+        // Get row class based on rank
+        function getRowClass(rank) {
+            if (rank === 1) return 'first-place';
+            if (rank === 2) return 'second-place';
+            if (rank === 3) return 'third-place';
+            if (rank <= 10) return 'top-ten';
+            return '';
+        }
+
+        // Get rank badge class
+        function getRankClass(rank) {
+            if (rank === 1) return 'rank-1';
+            if (rank === 2) return 'rank-2';
+            if (rank === 3) return 'rank-3';
+            if (rank <= 10) return 'rank-top10';
+            return 'rank-other';
+        }
+
+        // Format date
+        function formatDate(dateString) {
+            if (!dateString) return 'N/A';
+            const date = new Date(dateString);
+            return date.toLocaleDateString('en-IN');
+        }
+
+        // Update pagination
+        function updatePagination() {
+            const totalPages = Math.ceil(filteredData.length / pageSize);
+            document.getElementById('page-info').textContent = 
+                `Page ${currentPage} of ${totalPages}`;
+            document.getElementById('showing-count').textContent = 
+                Math.min(pageSize, filteredData.length - ((currentPage - 1) * pageSize));
+            document.getElementById('total-count').textContent = filteredData.length;
+            
+            // Enable/disable navigation buttons
+            document.getElementById('prev-page').disabled = currentPage === 1;
+            document.getElementById('next-page').disabled = currentPage === totalPages;
+        }
+
+        // Change page
+        function changePage(delta) {
+            const newPage = currentPage + delta;
+            const totalPages = Math.ceil(filteredData.length / pageSize);
+            
+            if (newPage >= 1 && newPage <= totalPages) {
+                currentPage = newPage;
+                renderTable();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        // Filter leaderboard
+        function filterLeaderboard() {
+            const timeFilter = document.getElementById('time-filter').value;
+            const subjectFilter = document.getElementById('subject-filter').value;
+            
+            filteredData = leaderboardData.filter(item => {
+                // Time filter
+                if (timeFilter !== 'all') {
+                    const testDate = new Date(item.TestDate);
+                    const now = new Date();
+                    
+                    if (timeFilter === 'today') {
+                        const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+                        return testDate >= today;
+                    } else if (timeFilter === 'week') {
+                        const weekAgo = new Date(now.getTime() - 7 * 24 * 60 * 60 * 1000);
+                        return testDate >= weekAgo;
+                    } else if (timeFilter === 'month') {
+                        const monthAgo = new Date(now.getTime() - 30 * 24 * 60 * 60 * 1000);
+                        return testDate >= monthAgo;
+                    }
+                }
+                
+                // Subject filter
+                if (subjectFilter !== 'all') {
+                    // This would need subject-wise scores in the data
+                    // For now, we'll just return true
+                    return true;
+                }
+                
+                return true;
+            });
+            
+            currentPage = 1;
+            renderTable();
+        }
+
+        // Search candidates
+        function searchCandidates() {
+            const searchTerm = document.getElementById('search-input').value.toLowerCase();
+            
+            if (!searchTerm) {
+                filteredData = [...leaderboardData];
+            } else {
+                filteredData = leaderboardData.filter(item => {
+                    const name = (item.CandidateName || '').toLowerCase();
+                    const id = (getCandidateId(item) || '').toLowerCase();
+                    return name.includes(searchTerm) || id.includes(searchTerm);
+                });
+            }
+            
+            currentPage = 1;
+            renderTable();
+        }
+
+        // Load your position
+        async function loadYourPosition() {
+            const candidateId = localStorage.getItem('candidateId');
+            const candidateName = localStorage.getItem('candidateName');
+            
+            if (!candidateId) {
+                document.getElementById('your-position').innerHTML = `
+                    <div class="not-logged-in">
+                        <i class="fas fa-sign-in-alt"></i>
+                        <p>Please register or login to see your position</p>
+                        <button class="btn-primary" onclick="window.location.href='index.html'">
+                            Register Now
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+            
+            try {
+                // Try to find candidate in leaderboard
+                const candidateIndex = leaderboardData.findIndex(item => 
+                    getCandidateId(item) === candidateId
+                );
+                
+                if (candidateIndex !== -1) {
+                    const candidate = leaderboardData[candidateIndex];
+                    const rank = candidateIndex + 1;
+                    const percentile = parseFloat(candidate.Percentile || 0).toFixed(2);
+                    
+                    document.getElementById('your-position').innerHTML = `
+                        <div class="position-details">
+                            <div class="position-rank">
+                                <span class="rank-number ${getRankClass(rank)}">${rank}</span>
+                                <div class="rank-info">
+                                    <div class="rank-label">Your Rank</div>
+                                    <div class="total-ranks">out of ${leaderboardData.length}</div>
+                                </div>
+                            </div>
+                            <div class="position-scores">
+                                <div class="score-item">
+                                    <span class="score-label">Total Score</span>
+                                    <span class="score-value">${candidate.TotalScore || 0}</span>
+                                </div>
+                                <div class="score-item">
+                                    <span class="score-label">Percentile</span>
+                                    <span class="score-value">${percentile}%</span>
+                                </div>
+                                <div class="score-item">
+                                    <span class="score-label">Test Date</span>
+                                    <span class="score-value">${formatDate(candidate.TestDate)}</span>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                } else {
+                    document.getElementById('your-position').innerHTML = `
+                        <div class="no-position">
+                            <i class="fas fa-chart-line"></i>
+                            <p>You haven't taken any test yet</p>
+                            <button class="btn-primary" onclick="window.location.href='instructions.html'">
+                                Take Test Now
+                            </button>
+                        </div>
+                    `;
+                }
+            } catch (error) {
+                console.error('Error loading position:', error);
+            }
+        }
+
+        // Create charts
+        function createCharts() {
+            createScoreDistributionChart();
+            createSubjectChart();
+        }
+
+        // Create score distribution chart
+        function createScoreDistributionChart() {
+            const ctx = document.getElementById('scoreDistributionChart').getContext('2d');
+            
+            // Group scores into ranges
+            const ranges = [
+                { min: 0, max: 200, label: '0-200' },
+                { min: 201, max: 400, label: '201-400' },
+                { min: 401, max: 500, label: '401-500' },
+                { min: 501, max: 600, label: '501-600' },
+                { min: 601, max: 750, label: '601-750' }
+            ];
+            
+            const data = ranges.map(range => {
+                return leaderboardData.filter(item => {
+                    const score = parseInt(item.TotalScore) || 0;
+                    return score >= range.min && score <= range.max;
+                }).length;
+            });
+            
+            if (scoreChart) {
+                scoreChart.destroy();
+            }
+            
+            scoreChart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ranges.map(r => r.label),
+                    datasets: [{
+                        label: 'Number of Candidates',
+                        data: data,
+                        backgroundColor: [
+                            '#FF6384', '#36A2EB', '#FFCE56', '#4BC0C0', '#9966FF'
+                        ],
+                        borderColor: [
+                            '#FF6384', '#36A2EB', '#FFCE56', '#4BC0C0', '#9966FF'
+                        ],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        title: {
+                            display: true,
+                            text: 'Score Distribution'
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            title: {
+                                display: true,
+                                text: 'Number of Candidates'
+                            }
+                        },
+                        x: {
+                            title: {
+                                display: true,
+                                text: 'Score Range'
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        // Create subject chart
+        function createSubjectChart() {
+            const ctx = document.getElementById('subjectChart').getContext('2d');
+            
+            // Calculate average scores for each subject
+            const subjects = ['General Aptitude', 'Domain 1', 'Domain 2'];
+            const averages = subjects.map((subject, index) => {
+                const scores = leaderboardData.map(item => {
+                    if (index === 0) return parseInt(item.GeneralAptitude_Score) || 0;
+                    if (index === 1) return parseInt(item.Domain1_Score) || 0;
+                    if (index === 2) return parseInt(item.Domain2_Score) || 0;
+                    return 0;
+                });
+                const avg = scores.reduce((a, b) => a + b, 0) / scores.length;
+                return Math.round(avg);
+            });
+            
+            if (subjectChart) {
+                subjectChart.destroy();
+            }
+            
+            subjectChart = new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: subjects,
+                    datasets: [{
+                        data: averages,
+                        backgroundColor: [
+                            '#FF6384',
+                            '#36A2EB',
+                            '#FFCE56'
+                        ],
+                        hoverBackgroundColor: [
+                            '#FF6384',
+                            '#36A2EB',
+                            '#FFCE56'
+                        ]
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                        },
+                        title: {
+                            display: true,
+                            text: 'Average Scores by Subject'
+                        }
+                    }
+                }
+            });
+        }
+
+        // Refresh leaderboard
+        async function refreshLeaderboard() {
+            const refreshBtn = document.querySelector('.fa-sync-alt');
+            if (refreshBtn) {
+                refreshBtn.classList.add('fa-spin');
+            }
+            
+            await loadLeaderboard();
+            loadYourPosition();
+            
+            if (refreshBtn) {
+                refreshBtn.classList.remove('fa-spin');
+            }
+        }
+
+        // View candidate details
+        function viewDetails(candidateId) {
+            alert(`View details for candidate: ${candidateId}\n\nThis feature would show detailed performance analysis.`);
+            // In a real implementation, this would open a modal or navigate to a details page
+        }
+
+        // Compare with me
+        function compareWithMe(candidateId) {
+            const myId = localStorage.getItem('candidateId');
+            if (!myId) {
+                alert('Please register first to compare results.');
+                window.location.href = 'index.html';
+                return;
+            }
+            
+            alert(`Compare with candidate: ${candidateId}\n\nThis feature would show side-by-side comparison.`);
+            // In a real implementation, this would show comparison chart
+        }
+
+        // Update current time
+        function updateTime() {
+            const now = new Date();
+            const timeString = now.toLocaleTimeString('en-IN', {
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit'
+            });
+            document.getElementById('current-time').textContent = timeString;
+        }
+
+        // Initialize on load
+        document.addEventListener('DOMContentLoaded', initializeLeaderboard);
+    </script>
+</body>
+</html>

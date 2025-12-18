@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CUET Mock Test - Registration</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-left">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/NTA_Logo.svg/2560px-NTA_Logo.svg.png" 
+                     alt="NTA Logo" class="nta-logo">
+                <h1>CUET Mock Test 2024</h1>
+            </div>
+            <div class="header-right">
+                <div class="clock">
+                    <i class="fas fa-clock"></i>
+                    <span id="current-time"></span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="registration-container">
+                <div class="registration-card">
+                    <div class="card-header">
+                        <h2><i class="fas fa-user-plus"></i> Candidate Registration</h2>
+                        <p>Register to take the CUET Mock Test</p>
+                    </div>
+                    
+                    <div class="card-body">
+                        <form id="registration-form">
+                            <div class="form-group">
+                                <label for="name">
+                                    <i class="fas fa-user"></i> Full Name *
+                                </label>
+                                <input type="text" id="name" name="name" 
+                                       placeholder="Enter your full name as per CUET application" 
+                                       required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="email">
+                                    <i class="fas fa-envelope"></i> Email Address *
+                                </label>
+                                <input type="email" id="email" name="email" 
+                                       placeholder="Enter your email address" 
+                                       required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="phone">
+                                    <i class="fas fa-phone"></i> Mobile Number *
+                                </label>
+                                <input type="tel" id="phone" name="phone" 
+                                       placeholder="Enter 10-digit mobile number" 
+                                       pattern="[0-9]{10}" 
+                                       required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="dob">
+                                    <i class="fas fa-calendar-alt"></i> Date of Birth *
+                                </label>
+                                <input type="date" id="dob" name="dob" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="category">
+                                    <i class="fas fa-tag"></i> Category *
+                                </label>
+                                <select id="category" name="category" required>
+                                    <option value="">Select Category</option>
+                                    <option value="GEN">General</option>
+                                    <option value="OBC">OBC</option>
+                                    <option value="SC">SC</option>
+                                    <option value="ST">ST</option>
+                                    <option value="EWS">EWS</option>
+                                </select>
+                            </div>
+                            
+                            <div class="terms-section">
+                                <div class="checkbox-group">
+                                    <input type="checkbox" id="terms" name="terms" required>
+                                    <label for="terms">
+                                        I agree to the <a href="#" onclick="showTerms()">Terms and Conditions</a> 
+                                        and have read the <a href="#" onclick="showInstructions()">Instructions</a>
+                                    </label>
+                                </div>
+                                
+                                <div class="checkbox-group">
+                                    <input type="checkbox" id="declaration" name="declaration" required>
+                                    <label for="declaration">
+                                        I declare that all information provided is true and correct
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <div class="form-actions">
+                                <button type="button" class="btn-secondary" onclick="clearForm()">
+                                    <i class="fas fa-times"></i> Clear
+                                </button>
+                                <button type="submit" class="btn-primary" id="register-btn">
+                                    <i class="fas fa-check-circle"></i> Register & Proceed
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                    
+                    <div class="card-footer">
+                        <p><i class="fas fa-exclamation-circle"></i> Fields marked with * are mandatory</p>
+                        <p class="contact-info">
+                            <i class="fas fa-headset"></i> For assistance: help@cuetmocktest.nta.ac.in | Toll-free: 1800-11-00-69
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="info-sidebar">
+                    <div class="info-card">
+                        <h3><i class="fas fa-info-circle"></i> Important Information</h3>
+                        <ul>
+                            <li><i class="fas fa-check-circle"></i> Test Duration: 3 Hours</li>
+                            <li><i class="fas fa-check-circle"></i> Total Questions: 150</li>
+                            <li><i class="fas fa-check-circle"></i> Marking: +5 for correct, -1 for incorrect</li>
+                            <li><i class="fas fa-check-circle"></i> Subjects: General Aptitude + 2 Domain Subjects</li>
+                            <li><i class="fas fa-check-circle"></i> Instant Results with Percentile</li>
+                            <li><i class="fas fa-check-circle"></i> Live Leaderboard</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="stats-card">
+                        <h3><i class="fas fa-chart-line"></i> Test Statistics</h3>
+                        <div class="stats-grid" id="stats-container">
+                            <div class="stat-item">
+                                <span class="stat-number" id="total-tests">0</span>
+                                <span class="stat-label">Tests Taken</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-number" id="avg-score">0</span>
+                                <span class="stat-label">Avg Score</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-number" id="top-score">0</span>
+                                <span class="stat-label">Top Score</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <button class="btn-outline view-leaderboard" onclick="window.location.href='leaderboard.html'">
+                        <i class="fas fa-trophy"></i> View Leaderboard
+                    </button>
+                </div>
+            </div>
+        </main>
+        
+        <!-- Footer -->
+        <footer class="footer">
+            <p>© 2024 National Testing Agency. All rights reserved.</p>
+            <p>This is a mock test interface for practice purposes only.</p>
+        </footer>
+    </div>
+
+    <!-- Modal for Terms -->
+    <div id="terms-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-file-contract"></i> Terms and Conditions</h3>
+                <span class="close" onclick="closeModal('terms-modal')">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="terms-content">
+                    <h4>General Instructions:</h4>
+                    <ol>
+                        <li>This mock test is for practice purposes only.</li>
+                        <li>All questions are multiple-choice with single correct answer.</li>
+                        <li>Total duration of the test is 180 minutes.</li>
+                        <li>The timer will start as soon as you begin the test.</li>
+                        <li>You cannot pause the test once started.</li>
+                        <li>Do not refresh the page during the test.</li>
+                    </ol>
+                    
+                    <h4>Marking Scheme:</h4>
+                    <ul>
+                        <li>Correct Answer: +5 marks</li>
+                        <li>Incorrect Answer: -1 mark</li>
+                        <li>Unanswered: 0 marks</li>
+                    </ul>
+                    
+                    <h4>Technical Requirements:</h4>
+                    <ul>
+                        <li>Stable internet connection required</li>
+                        <li>Use latest version of Chrome/Firefox</li>
+                        <li>Disable pop-up blockers</li>
+                        <li>Ensure sufficient battery backup</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-primary" onclick="closeModal('terms-modal')">I Understand</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Update current time
+        function updateTime() {
+            const now = new Date();
+            const timeString = now.toLocaleTimeString('en-IN', {
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit'
+            });
+            document.getElementById('current-time').textContent = timeString;
+        }
+        
+        // Clear form
+        function clearForm() {
+            document.getElementById('registration-form').reset();
+        }
+        
+        // Show terms modal
+        function showTerms() {
+            document.getElementById('terms-modal').style.display = 'block';
+        }
+        
+        // Close modal
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+        
+        // Show instructions
+        function showInstructions() {
+            window.location.href = 'instructions.html';
+        }
+        
+        // Load statistics
+        async function loadStatistics() {
+            try {
+                const response = await fetch(API_URL + '?action=getStatistics');
+                const data = await response.json();
+                
+                if (data.success) {
+                    document.getElementById('total-tests').textContent = 
+                        data.statistics.totalTests.toLocaleString();
+                    document.getElementById('avg-score').textContent = 
+                        Math.round(data.statistics.averageScore);
+                    document.getElementById('top-score').textContent = 
+                        data.statistics.topScore;
+                }
+            } catch (error) {
+                console.error('Error loading statistics:', error);
+            }
+        }
+        
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            updateTime();
+            setInterval(updateTime, 1000);
+            loadStatistics();
+            
+            // Handle form submission
+            document.getElementById('registration-form').addEventListener('submit', async function(e) {
+                e.preventDefault();
+                
+                const formData = {
+                    name: document.getElementById('name').value,
+                    email: document.getElementById('email').value,
+                    phone: document.getElementById('phone').value,
+                    action: 'register'
+                };
+                
+                const registerBtn = document.getElementById('register-btn');
+                registerBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Registering...';
+                registerBtn.disabled = true;
+                
+                try {
+                    const response = await fetch(API_URL + '?action=register', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify(formData)
+                    });
+                    
+                    const result = await response.json();
+                    
+                    if (result.success) {
+                        // Store candidate info in localStorage
+                        localStorage.setItem('candidateId', result.candidateId);
+                        localStorage.setItem('candidateName', result.name);
+                        localStorage.setItem('candidateEmail', formData.email);
+                        localStorage.setItem('candidatePhone', formData.phone);
+                        
+                        // Show success message
+                        alert('Registration successful! Your Candidate ID: ' + result.candidateId);
+                        
+                        // Redirect to instructions page
+                        window.location.href = 'instructions.html';
+                    } else {
+                        alert('Registration failed: ' + (result.error || 'Please try again'));
+                        registerBtn.innerHTML = '<i class="fas fa-check-circle"></i> Register & Proceed';
+                        registerBtn.disabled = false;
+                    }
+                } catch (error) {
+                    alert('Network error. Please check your internet connection.');
+                    registerBtn.innerHTML = '<i class="fas fa-check-circle"></i> Register & Proceed';
+                    registerBtn.disabled = false;
+                }
+            });
+        });
+    </script>
+</body>
+</html>

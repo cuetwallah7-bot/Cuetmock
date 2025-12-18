@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CUET Mock Test - Instructions</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-left">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/NTA_Logo.svg/2560px-NTA_Logo.svg.png" 
+                     alt="NTA Logo" class="nta-logo">
+                <h1>CUET Mock Test - Instructions</h1>
+            </div>
+            <div class="header-right">
+                <div class="candidate-info" id="candidate-display">
+                    Loading...
+                </div>
+                <div class="clock">
+                    <i class="fas fa-clock"></i>
+                    <span id="current-time"></span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="instructions-container">
+                <!-- Left Column: Instructions -->
+                <div class="instructions-content">
+                    <div class="section-card">
+                        <h2><i class="fas fa-list-ol"></i> General Instructions</h2>
+                        <div class="instructions-list">
+                            <div class="instruction-item important">
+                                <i class="fas fa-exclamation-triangle"></i>
+                                <div>
+                                    <strong>Important:</strong> This is a timed test. Once started, you cannot pause or restart.
+                                </div>
+                            </div>
+                            
+                            <div class="instruction-item">
+                                <i class="fas fa-desktop"></i>
+                                <div>
+                                    <strong>Test Interface:</strong> The test will open in a new window. Do not close or refresh the window.
+                                </div>
+                            </div>
+                            
+                            <div class="instruction-item">
+                                <i class="fas fa-calculator"></i>
+                                <div>
+                                    <strong>Marking Scheme:</strong> +5 marks for correct answer, -1 mark for incorrect answer, 0 for unanswered.
+                                </div>
+                            </div>
+                            
+                            <div class="instruction-item">
+                                <i class="fas fa-hourglass-half"></i>
+                                <div>
+                                    <strong>Time Allotted:</strong> 3 hours (180 minutes) for 150 questions.
+                                </div>
+                            </div>
+                            
+                            <div class="instruction-item">
+                                <i class="fas fa-ban"></i>
+                                <div>
+                                    <strong>Prohibited:</strong> Use of calculators, mobile phones, or any other electronic devices.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="section-card">
+                        <h2><i class="fas fa-mouse-pointer"></i> Navigation Instructions</h2>
+                        <div class="grid-instructions">
+                            <div class="grid-item">
+                                <div class="icon-box blue">
+                                    <i class="fas fa-forward"></i>
+                                </div>
+                                <h4>Next Question</h4>
+                                <p>Click "Next" or press Right Arrow key</p>
+                            </div>
+                            
+                            <div class="grid-item">
+                                <div class="icon-box orange">
+                                    <i class="fas fa-backward"></i>
+                                </div>
+                                <h4>Previous Question</h4>
+                                <p>Click "Previous" or press Left Arrow key</p>
+                            </div>
+                            
+                            <div class="grid-item">
+                                <div class="icon-box green">
+                                    <i class="fas fa-flag"></i>
+                                </div>
+                                <h4>Mark for Review</h4>
+                                <p>Click flag icon to mark question</p>
+                            </div>
+                            
+                            <div class="grid-item">
+                                <div class="icon-box red">
+                                    <i class="fas fa-save"></i>
+                                </div>
+                                <h4>Save & Next</h4>
+                                <p>Answer is auto-saved when you navigate</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="section-card">
+                        <h2><i class="fas fa-chart-pie"></i> Subject-wise Distribution</h2>
+                        <table class="distribution-table">
+                            <thead>
+                                <tr>
+                                    <th>Subject</th>
+                                    <th>Questions</th>
+                                    <th>Marks</th>
+                                    <th>Duration</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>General Aptitude</td>
+                                    <td>50</td>
+                                    <td>250</td>
+                                    <td>60 mins</td>
+                                </tr>
+                                <tr>
+                                    <td>Domain Subject 1</td>
+                                    <td>50</td>
+                                    <td>250</td>
+                                    <td>60 mins</td>
+                                </tr>
+                                <tr>
+                                    <td>Domain Subject 2</td>
+                                    <td>50</td>
+                                    <td>250</td>
+                                    <td>60 mins</td>
+                                </tr>
+                                <tr class="total-row">
+                                    <td><strong>Total</strong></td>
+                                    <td><strong>150</strong></td>
+                                    <td><strong>750</strong></td>
+                                    <td><strong>180 mins</strong></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <!-- Right Column: Action Panel -->
+                <div class="action-panel">
+                    <div class="candidate-card">
+                        <h3><i class="fas fa-id-card"></i> Candidate Details</h3>
+                        <div class="candidate-details" id="candidate-details">
+                            <!-- Filled by JavaScript -->
+                        </div>
+                    </div>
+                    
+                    <div class="test-card">
+                        <h3><i class="fas fa-play-circle"></i> Ready to Start?</h3>
+                        <div class="test-info">
+                            <p><i class="fas fa-id-badge"></i> <strong>Test ID:</strong> <span id="test-id">Will be generated</span></p>
+                            <p><i class="fas fa-calendar"></i> <strong>Date:</strong> <span id="test-date"></span></p>
+                            <p><i class="fas fa-clock"></i> <strong>Duration:</strong> 180 minutes</p>
+                            <p><i class="fas fa-question-circle"></i> <strong>Questions:</strong> 150</p>
+                        </div>
+                        
+                        <div class="subject-selection">
+                            <h4><i class="fas fa-book"></i> Select Domain Subjects</h4>
+                            <div class="checkbox-list">
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="subject-math" checked>
+                                    <label for="subject-math">Mathematics</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="subject-physics" checked>
+                                    <label for="subject-physics">Physics</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="subject-chemistry">
+                                    <label for="subject-chemistry">Chemistry</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="subject-biology">
+                                    <label for="subject-biology">Biology</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="subject-history">
+                                    <label for="subject-history">History</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="subject-geography">
+                                    <label for="subject-geography">Geography</label>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="action-buttons">
+                            <button class="btn-secondary" onclick="window.location.href='index.html'">
+                                <i class="fas fa-arrow-left"></i> Back
+                            </button>
+                            <button class="btn-primary" id="start-test-btn">
+                                <i class="fas fa-play"></i> Start Test
+                            </button>
+                        </div>
+                        
+                        <div class="warning-box">
+                            <i class="fas fa-exclamation-circle"></i>
+                            <p>Once you start, the timer will begin and cannot be paused.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="quick-links">
+                        <h4><i class="fas fa-link"></i> Quick Links</h4>
+                        <a href="leaderboard.html" class="quick-link">
+                            <i class="fas fa-trophy"></i> View Leaderboard
+                        </a>
+                        <a href="#" class="quick-link" onclick="showTestRules()">
+                            <i class="fas fa-book"></i> Detailed Rules
+                        </a>
+                        <a href="#" class="quick-link" onclick="showFAQs()">
+                            <i class="fas fa-question-circle"></i> FAQs
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </main>
+        
+        <!-- Footer -->
+        <footer class="footer">
+            <p>© 2024 National Testing Agency. All rights reserved.</p>
+            <p>Read all instructions carefully before starting the test.</p>
+        </footer>
+    </div>
+
+    <!-- Test Rules Modal -->
+    <div id="rules-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-gavel"></i> Test Rules & Regulations</h3>
+                <span class="close" onclick="closeModal('rules-modal')">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="rules-content">
+                    <h4>Strictly Prohibited:</h4>
+                    <ul>
+                        <li>Switching browser tabs/windows during test</li>
+                        <li>Using any external resources or help</li>
+                        <li>Copying or sharing questions</li>
+                        <li>Using multiple devices simultaneously</li>
+                        <li>Any form of malpractice</li>
+                    </ul>
+                    
+                    <h4>Technical Requirements:</h4>
+                    <ul>
+                        <li>Minimum 2 Mbps internet speed</li>
+                        <li>Latest version of Chrome/Firefox</li>
+                        <li>Disable all pop-up blockers</li>
+                        <li>Full-screen mode recommended</li>
+                    </ul>
+                    
+                    <h4>In Case of Technical Issues:</h4>
+                    <ol>
+                        <li>Do not refresh the page</li>
+                        <li>Take screenshot of error message</li>
+                        <li>Contact support immediately</li>
+                        <li>Note down the timestamp</li>
+                    </ol>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-primary" onclick="closeModal('rules-modal')">Understood</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Update current time
+        function updateTime() {
+            const now = new Date();
+            const timeString = now.toLocaleTimeString('en-IN', {
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit'
+            });
+            document.getElementById('current-time').textContent = timeString;
+        }
+        
+        // Load candidate info
+        function loadCandidateInfo() {
+            const candidateId = localStorage.getItem('candidateId');
+            const candidateName = localStorage.getItem('candidateName');
+            const candidateEmail = localStorage.getItem('candidateEmail');
+            
+            if (!candidateId) {
+                window.location.href = 'index.html';
+                return;
+            }
+            
+            // Update candidate display
+            document.getElementById('candidate-display').innerHTML = `
+                <i class="fas fa-user-graduate"></i>
+                <span>${candidateName} | ID: ${candidateId}</span>
+            `;
+            
+            // Update candidate details
+            document.getElementById('candidate-details').innerHTML = `
+                <p><strong>Name:</strong> ${candidateName}</p>
+                <p><strong>Candidate ID:</strong> ${candidateId}</p>
+                <p><strong>Email:</strong> ${candidateEmail}</p>
+                <p><strong>Test Date:</strong> ${new Date().toLocaleDateString('en-IN')}</p>
+            `;
+            
+            // Update test date
+            document.getElementById('test-date').textContent = new Date().toLocaleDateString('en-IN');
+            
+            // Generate test ID
+            document.getElementById('test-id').textContent = 'TEST' + Date.now().toString().slice(-8);
+        }
+        
+        // Show test rules
+        function showTestRules() {
+            document.getElementById('rules-modal').style.display = 'block';
+        }
+        
+        // Close modal
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+        
+        // Show FAQs
+        function showFAQs() {
+            alert('FAQs:\n\n1. Can I pause the test? - No\n2. Is there negative marking? - Yes (-1)\n3. Can I change answers? - Yes, until submission\n4. When will I get results? - Immediately after submission');
+        }
+        
+        // Start test
+        async function startTest() {
+            const startBtn = document.getElementById('start-test-btn');
+            startBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Loading...';
+            startBtn.disabled = true;
+            
+            // Get selected subjects
+            const selectedSubjects = ['GENAPT'];
+            if (document.getElementById('subject-math').checked) selectedSubjects.push('DOMAIN1');
+            if (document.getElementById('subject-physics').checked) selectedSubjects.push('DOMAIN2');
+            // Add more subjects as needed
+            
+            try {
+                const response = await fetch(API_URL + '?action=startTest', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        action: 'startTest',
+                        subjects: selectedSubjects
+                    })
+                });
+                
+                const result = await response.json();
+                
+                if (result.success) {
+                    // Store test data in localStorage
+                    localStorage.setItem('testId', result.testId);
+                    localStorage.setItem('questions', JSON.stringify(result.questions));
+                    localStorage.setItem('testDuration', result.duration);
+                    localStorage.setItem('testSubjects', JSON.stringify(result.subjects));
+                    localStorage.setItem('markingScheme', JSON.stringify(result.markingScheme));
+                    localStorage.setItem('testStartTime', new Date().toISOString());
+                    
+                    // Redirect to test page
+                    window.location.href = 'test.html';
+                } else {
+                    alert('Failed to start test: ' + (result.error || 'Please try again'));
+                    startBtn.innerHTML = '<i class="fas fa-play"></i> Start Test';
+                    startBtn.disabled = false;
+                }
+            } catch (error) {
+                alert('Network error. Please check your internet connection.');
+                startBtn.innerHTML = '<i class="fas fa-play"></i> Start Test';
+                startBtn.disabled = false;
+            }
+        }
+        
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            updateTime();
+            setInterval(updateTime, 1000);
+            loadCandidateInfo();
+            
+            // Set up start test button
+            document.getElementById('start-test-btn').addEventListener('click', startTest);
+        });
+    </script>
+</body>
+</html> 

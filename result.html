@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CUET Mock Test - Results</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-left">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/NTA_Logo.svg/2560px-NTA_Logo.svg.png" 
+                     alt="NTA Logo" class="nta-logo">
+                <h1>CUET Mock Test - Results</h1>
+            </div>
+            <div class="header-right">
+                <div class="clock">
+                    <i class="fas fa-clock"></i>
+                    <span id="current-time"></span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="results-container">
+                <!-- Left Column: Score Card -->
+                <div class="score-card-container">
+                    <div class="score-card">
+                        <div class="score-header">
+                            <h2><i class="fas fa-medal"></i> Your Score Card</h2>
+                            <span class="result-id">Result ID: <span id="result-id"></span></span>
+                        </div>
+                        
+                        <div class="score-overview">
+                            <div class="total-score">
+                                <div class="score-circle">
+                                    <span class="score-number" id="total-score">0</span>
+                                    <span class="score-label">Total Score</span>
+                                </div>
+                                <div class="score-details">
+                                    <div class="detail-item">
+                                        <span class="detail-label">Percentile</span>
+                                        <span class="detail-value percentile" id="percentile">0</span>
+                                    </div>
+                                    <div class="detail-item">
+                                        <span class="detail-label">Rank</span>
+                                        <span class="detail-value rank" id="rank">0</span>
+                                    </div>
+                                    <div class="detail-item">
+                                        <span class="detail-label">Date</span>
+                                        <span class="detail-value" id="test-date"></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="score-breakdown">
+                            <h3><i class="fas fa-chart-pie"></i> Subject-wise Performance</h3>
+                            <table class="breakdown-table">
+                                <thead>
+                                    <tr>
+                                        <th>Subject</th>
+                                        <th>Correct</th>
+                                        <th>Incorrect</th>
+                                        <th>Score</th>
+                                        <th>Percentage</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>General Aptitude</td>
+                                        <td id="gen-correct">0</td>
+                                        <td id="gen-incorrect">0</td>
+                                        <td id="gen-score">0</td>
+                                        <td id="gen-percent">0%</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Domain Subject 1</td>
+                                        <td id="dom1-correct">0</td>
+                                        <td id="dom1-incorrect">0</td>
+                                        <td id="dom1-score">0</td>
+                                        <td id="dom1-percent">0%</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Domain Subject 2</td>
+                                        <td id="dom2-correct">0</td>
+                                        <td id="dom2-incorrect">0</td>
+                                        <td id="dom2-score">0</td>
+                                        <td id="dom2-percent">0%</td>
+                                    </tr>
+                                    <tr class="total-row">
+                                        <td><strong>Total</strong></td>
+                                        <td id="total-correct"><strong>0</strong></td>
+                                        <td id="total-incorrect"><strong>0</strong></td>
+                                        <td id="final-score"><strong>0</strong></td>
+                                        <td id="total-percent"><strong>0%</strong></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        
+                        <div class="performance-summary">
+                            <div class="summary-box">
+                                <i class="fas fa-check-circle success"></i>
+                                <div>
+                                    <h4>Correct Answers</h4>
+                                    <p class="summary-value" id="summary-correct">0</p>
+                                </div>
+                            </div>
+                            <div class="summary-box">
+                                <i class="fas fa-times-circle danger"></i>
+                                <div>
+                                    <h4>Incorrect Answers</h4>
+                                    <p class="summary-value" id="summary-incorrect">0</p>
+                                </div>
+                            </div>
+                            <div class="summary-box">
+                                <i class="fas fa-minus-circle warning"></i>
+                                <div>
+                                    <h4>Unanswered</h4>
+                                    <p class="summary-value" id="summary-unanswered">0</p>
+                                </div>
+                            </div>
+                            <div class="summary-box">
+                                <i class="fas fa-chart-line info"></i>
+                                <div>
+                                    <h4>Accuracy</h4>
+                                    <p class="summary-value" id="summary-accuracy">0%</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="action-buttons">
+                        <button class="btn-primary" onclick="window.location.href='leaderboard.html'">
+                            <i class="fas fa-trophy"></i> View Leaderboard
+                        </button>
+                        <button class="btn-secondary" onclick="window.location.href='instructions.html'">
+                            <i class="fas fa-redo"></i> Take Another Test
+                        </button>
+                        <button class="btn-outline" onclick="downloadScoreCard()">
+                            <i class="fas fa-download"></i> Download Score Card
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Right Column: Charts and Analysis -->
+                <div class="analysis-container">
+                    <div class="chart-card">
+                        <h3><i class="fas fa-chart-bar"></i> Performance Analysis</h3>
+                        <div class="chart-container">
+                            <canvas id="performanceChart"></canvas>
+                        </div>
+                    </div>
+                    
+                    <div class="comparison-card">
+                        <h3><i class="fas fa-users"></i> Comparison with Toppers</h3>
+                        <div class="comparison-table">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Percentile Range</th>
+                                        <th>Your Position</th>
+                                        <th>Average Score</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>90-100</td>
+                                        <td id="range-90">-</td>
+                                        <td>650+</td>
+                                    </tr>
+                                    <tr>
+                                        <td>75-90</td>
+                                        <td id="range-75">-</td>
+                                        <td>550-649</td>
+                                    </tr>
+                                    <tr>
+                                        <td>50-75</td>
+                                        <td id="range-50">-</td>
+                                        <td>450-549</td>
+                                    </tr>
+                                    <tr>
+                                        <td>25-50</td>
+                                        <td id="range-25">-</td>
+                                        <td>350-449</td>
+                                    </tr>
+                                    <tr>
+                                        <td>0-25</td>
+                                        <td id="range-0">-</td>
+                                        <td>&lt;350</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    
+                    <div class="recommendations-card">
+                        <h3><i class="fas fa-lightbulb"></i> Improvement Suggestions</h3>
+                        <div class="recommendations" id="recommendations">
+                            <!-- Filled by JavaScript -->
+                        </div>
+                    </div>
+                    
+                    <div class="quick-stats">
+                        <div class="stat-card">
+                            <i class="fas fa-bolt"></i>
+                            <div>
+                                <h4>Speed</h4>
+                                <p id="speed-stat">0 Q/hr</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-balance-scale"></i>
+                            <div>
+                                <h4>Attempt Rate</h4>
+                                <p id="attempt-rate">0%</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-star"></i>
+                            <div>
+                                <h4>Best Subject</h4>
+                                <p id="best-subject">-</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Candidate Details -->
+            <div class="candidate-details-card">
+                <h3><i class="fas fa-user-graduate"></i> Candidate Information</h3>
+                <div class="details-grid">
+                    <div class="detail-item">
+                        <span class="detail-label">Name:</span>
+                        <span class="detail-value" id="candidate-name"></span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Candidate ID:</span>
+                        <span class="detail-value" id="candidate-id"></span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Test Duration:</span>
+                        <span class="detail-value" id="test-duration"></span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Submission Time:</span>
+                        <span class="detail-value" id="submission-time"></span>
+                    </div>
+                </div>
+            </div>
+        </main>
+        
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4><i class="fas fa-info-circle"></i> Note</h4>
+                    <p>This is a mock test result. Actual CUET scores may vary based on actual exam difficulty and normalization.</p>
+                </div>
+                <div class="footer-section">
+                    <h4><i class="fas fa-share-alt"></i> Share Result</h4>
+                    <div class="social-share">
+                        <button class="btn-icon" onclick="shareResult('twitter')">
+                            <i class="fab fa-twitter"></i>
+                        </button>
+                        <button class="btn-icon" onclick="shareResult('whatsapp')">
+                            <i class="fab fa-whatsapp"></i>
+                        </button>
+                        <button class="btn-icon" onclick="copyResultLink()">
+                            <i class="fas fa-link"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <p class="copyright">© 2024 National Testing Agency. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        let resultData = null;
+        let performanceChart = null;
+
+        // Initialize results
+        async function initializeResults() {
+            // Load candidate info
+            const candidateId = localStorage.getItem('candidateId');
+            const candidateName = localStorage.getItem('candidateName');
+            
+            if (!candidateId) {
+                window.location.href = 'index.html';
+                return;
+            }
+            
+            // Load result from localStorage or fetch from server
+            const savedResult = localStorage.getItem('lastResult');
+            if (savedResult) {
+                resultData = JSON.parse(savedResult);
+                displayResults();
+                loadCandidateHistory();
+            } else {
+                // Try to fetch latest result from server
+                try {
+                    const response = await fetch(`${API_URL}?action=getCandidateResults&candidateId=${candidateId}`);
+                    const data = await response.json();
+                    
+                    if (data.success && data.results.length > 0) {
+                        // Get latest result
+                        resultData = data.results[data.results.length - 1];
+                        displayResults();
+                        loadCandidateHistory();
+                    } else {
+                        alert('No results found. Please take a test first.');
+                        window.location.href = 'instructions.html';
+                    }
+                } catch (error) {
+                    console.error('Error loading results:', error);
+                    alert('Unable to load results. Please try again.');
+                    window.location.href = 'instructions.html';
+                }
+            }
+            
+            // Update time
+            updateTime();
+            setInterval(updateTime, 1000);
+        }
+
+        // Display results
+        function displayResults() {
+            if (!resultData) return;
+            
+            const scores = resultData.scores;
+            const totalScore = scores.total.score;
+            const totalCorrect = scores.total.correct;
+            const totalIncorrect = scores.total.incorrect;
+            const totalUnanswered = scores.total.unanswered;
+            const totalQuestions = totalCorrect + totalIncorrect + totalUnanswered;
+            
+            // Basic info
+            document.getElementById('result-id').textContent = resultData.resultId || 'N/A';
+            document.getElementById('test-date').textContent = 
+                new Date(resultData.testDate).toLocaleDateString('en-IN');
+            document.getElementById('percentile').textContent = 
+                resultData.percentile ? `${resultData.percentile}%` : 'Calculating...';
+            document.getElementById('rank').textContent = 
+                resultData.rank || 'Calculating...';
+            document.getElementById('total-score').textContent = totalScore;
+            document.getElementById('final-score').textContent = totalScore;
+            
+            // Candidate info
+            document.getElementById('candidate-name').textContent = 
+                localStorage.getItem('candidateName') || 'N/A';
+            document.getElementById('candidate-id').textContent = 
+                localStorage.getItem('candidateId') || 'N/A';
+            document.getElementById('test-duration').textContent = 
+                resultData.duration ? `${resultData.duration} minutes` : 'N/A';
+            document.getElementById('submission-time').textContent = 
+                new Date(resultData.testDate).toLocaleString('en-IN');
+            
+            // Subject-wise breakdown
+            document.getElementById('gen-correct').textContent = scores.generalAptitude.correct;
+            document.getElementById('gen-incorrect').textContent = scores.generalAptitude.incorrect;
+            document.getElementById('gen-score').textContent = scores.generalAptitude.score;
+            document.getElementById('gen-percent').textContent = 
+                `${Math.round((scores.generalAptitude.score / 250) * 100)}%`;
+            
+            document.getElementById('dom1-correct').textContent = scores.domain1.correct;
+            document.getElementById('dom1-incorrect').textContent = scores.domain1.incorrect;
+            document.getElementById('dom1-score').textContent = scores.domain1.score;
+            document.getElementById('dom1-percent').textContent = 
+                `${Math.round((scores.domain1.score / 250) * 100)}%`;
+            
+            document.getElementById('dom2-correct').textContent = scores.domain2.correct;
+            document.getElementById('dom2-incorrect').textContent = scores.domain2.incorrect;
+            document.getElementById('dom2-score').textContent = scores.domain2.score;
+            document.getElementById('dom2-percent').textContent = 
+                `${Math.round((scores.domain2.score / 250) * 100)}%`;
+            
+            // Totals
+            document.getElementById('total-correct').innerHTML = `<strong>${totalCorrect}</strong>`;
+            document.getElementById('total-incorrect').innerHTML = `<strong>${totalIncorrect}</strong>`;
+            
+            // Summary boxes
+            document.getElementById('summary-correct').textContent = totalCorrect;
+            document.getElementById('summary-incorrect').textContent = totalIncorrect;
+            document.getElementById('summary-unanswered').textContent = totalUnanswered;
+            
+            const accuracy = totalCorrect + totalIncorrect > 0 ? 
+                Math.round((totalCorrect / (totalCorrect + totalIncorrect)) * 100) : 0;
+            document.getElementById('summary-accuracy').textContent = `${accuracy}%`;
+            
+            // Additional stats
+            const speed = resultData.duration ? 
+                Math.round((totalQuestions / resultData.duration) * 60) : 0;
+            document.getElementById('speed-stat').textContent = `${speed} Q/hr`;
+            
+            const attemptRate = Math.round(((totalCorrect + totalIncorrect) / totalQuestions) * 100);
+            document.getElementById('attempt-rate').textContent = `${attemptRate}%`;
+            
+            // Determine best subject
+            const subjectScores = [
+                { name: 'General Aptitude', score: scores.generalAptitude.score },
+                { name: 'Domain 1', score: scores.domain1.score },
+                { name: 'Domain 2', score: scores.domain2.score }
+            ];
+            const bestSubject = subjectScores.reduce((prev, current) => 
+                (prev.score > current.score) ? prev : current);
+            document.getElementById('best-subject').textContent = bestSubject.name;
+            
+            // Create chart
+            createPerformanceChart(scores);
+            
+            // Generate recommendations
+            generateRecommendations(scores, accuracy, totalScore);
+            
+            // Update percentile ranges
+            updatePercentileRanges(totalScore);
+        }
+
+        // Create performance chart
+        function createPerformanceChart(scores) {
+            const ctx = document.getElementById('performanceChart').getContext('2d');
+            
+            if (performanceChart) {
+                performanceChart.destroy();
+            }
+            
+            performanceChart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['General Aptitude', 'Domain 1', 'Domain 2'],
+                    datasets: [
+                        {
+                            label: 'Correct Answers',
+                            data: [
+                                scores.generalAptitude.correct,
+                                scores.domain1.correct,
+                                scores.domain2.correct
+                            ],
+                            backgroundColor: '#4CAF50',
+                            borderColor: '#388E3C',
+                            borderWidth: 1
+                        },
+                        {
+                            label: 'Incorrect Answers',
+                            data: [
+                                scores.generalAptitude.incorrect,
+                                scores.domain1.incorrect,
+                                scores.domain2.incorrect
+                            ],
+                            backgroundColor: '#F44336',
+                            borderColor: '#D32F2F',
+                            borderWidth: 1
+                        },
+                        {
+                            label: 'Score',
+                            data: [
+                                scores.generalAptitude.score,
+                                scores.domain1.score,
+                                scores.domain2.score
+                            ],
+                            backgroundColor: '#2196F3',
+                            borderColor: '#1976D2',
+                            borderWidth: 1,
+                            type: 'line',
+                            yAxisID: 'y1'
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            title: {
+                                display: true,
+                                text: 'Number of Questions'
+                            }
+                        },
+                        y1: {
+                            position: 'right',
+                            beginAtZero: true,
+                            title: {
+                                display: true,
+                                text: 'Score'
+                            },
+                            grid: {
+                                drawOnChartArea: false
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            position: 'top'
+                        },
+                        title: {
+                            display: true,
+                            text: 'Subject-wise Performance'
+                        }
+                    }
+                }
+            });
+        }
+
+        // Generate recommendations
+        function generateRecommendations(scores, accuracy, totalScore) {
+            const recommendations = document.getElementById('recommendations');
+            const recs = [];
+            
+            // General recommendations based on score
+            if (totalScore < 300) {
+                recs.push('Focus on building fundamental concepts in all subjects.');
+                recs.push('Practice more questions to improve speed and accuracy.');
+            } else if (totalScore < 500) {
+                recs.push('Work on time management during the test.');
+                recs.push('Identify weak areas and focus on them.');
+            } else {
+                recs.push('Excellent performance! Maintain consistency.');
+                recs.push('Focus on reducing negative marking.');
+            }
+            
+            // Subject-specific recommendations
+            if (scores.generalAptitude.score < 150) {
+                recs.push('Improve General Aptitude by practicing reasoning and quantitative questions daily.');
+            }
+            
+            if (scores.domain1.score < 150) {
+                recs.push('Domain Subject 1 needs more attention. Review important topics.');
+            }
+            
+            if (scores.domain2.score < 150) {
+                recs.push('Strengthen Domain Subject 2 concepts through regular revision.');
+            }
+            
+            // Accuracy-based recommendations
+            if (accuracy < 70) {
+                recs.push('Work on accuracy by avoiding guesswork and double-checking answers.');
+            }
+            
+            // Display recommendations
+            recommendations.innerHTML = recs.map(rec => 
+                `<div class="recommendation-item">
+                    <i class="fas fa-chevron-right"></i>
+                    <span>${rec}</span>
+                </div>`
+            ).join('');
+        }
+
+        // Update percentile ranges
+        function updatePercentileRanges(totalScore) {
+            // This is a simplified version. In real app, you'd fetch this from server.
+            const percentile = resultData.percentile || 0;
+            
+            if (percentile >= 90) {
+                document.getElementById('range-90').innerHTML = 
+                    `<span class="badge success">Top ${100 - percentile}%</span>`;
+                document.getElementById('range-75').textContent = '-';
+                document.getElementById('range-50').textContent = '-';
+                document.getElementById('range-25').textContent = '-';
+                document.getElementById('range-0').textContent = '-';
+            } else if (percentile >= 75) {
+                document.getElementById('range-90').textContent = '-';
+                document.getElementById('range-75').innerHTML = 
+                    `<span class="badge info">Better than ${percentile}%</span>`;
+                document.getElementById('range-50').textContent = '-';
+                document.getElementById('range-25').textContent = '-';
+                document.getElementById('range-0').textContent = '-';
+            } else if (percentile >= 50) {
+                document.getElementById('range-90').textContent = '-';
+                document.getElementById('range-75').textContent = '-';
+                document.getElementById('range-50').innerHTML = 
+                    `<span class="badge warning">Average</span>`;
+                document.getElementById('range-25').textContent = '-';
+                document.getElementById('range-0').textContent = '-';
+            } else if (percentile >= 25) {
+                document.getElementById('range-90').textContent = '-';
+                document.getElementById('range-75').textContent = '-';
+                document.getElementById('range-50').textContent = '-';
+                document.getElementById('range-25').innerHTML = 
+                    `<span class="badge warning">Needs Improvement</span>`;
+                document.getElementById('range-0').textContent = '-';
+            } else {
+                document.getElementById('range-90').textContent = '-';
+                document.getElementById('range-75').textContent = '-';
+                document.getElementById('range-50').textContent = '-';
+                document.getElementById('range-25').textContent = '-';
+                document.getElementById('range-0').innerHTML = 
+                    `<span class="badge danger">Needs Focus</span>`;
+            }
+        }
+
+        // Load candidate history
+        async function loadCandidateHistory() {
+            try {
+                const candidateId = localStorage.getItem('candidateId');
+                const response = await fetch(`${API_URL}?action=getCandidateResults&candidateId=${candidateId}`);
+                const data = await response.json();
+                
+                if (data.success && data.results.length > 1) {
+                    // Show progress over time if multiple tests taken
+                    console.log('Multiple tests found:', data.results.length);
+                }
+            } catch (error) {
+                console.error('Error loading history:', error);
+            }
+        }
+
+        // Download score card
+        function downloadScoreCard() {
+            alert('Score card download feature would be implemented here with proper PDF generation.');
+            // In a real implementation, you would generate and download a PDF
+        }
+
+        // Share result
+        function shareResult(platform) {
+            const score = resultData?.scores?.total?.score || 0;
+            const percentile = resultData?.percentile || 0;
+            const message = `I scored ${score} (${percentile} percentile) in CUET Mock Test!`;
+            
+            let url = '';
+            switch(platform) {
+                case 'twitter':
+                    url = `https://twitter.com/intent/tweet?text=${encodeURIComponent(message)}`;
+                    break;
+                case 'whatsapp':
+                    url = `https://wa.me/?text=${encodeURIComponent(message)}`;
+                    break;
+            }
+            
+            if (url) {
+                window.open(url, '_blank');
+            }
+        }
+
+        // Copy result link
+        function copyResultLink() {
+            const dummy = document.createElement('input');
+            const text = window.location.href;
+            document.body.appendChild(dummy);
+            dummy.value = text;
+            dummy.select();
+            document.execCommand('copy');
+            document.body.removeChild(dummy);
+            alert('Result link copied to clipboard!');
+        }
+
+        // Update current time
+        function updateTime() {
+            const now = new Date();
+            const timeString = now.toLocaleTimeString('en-IN', {
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit'
+            });
+            document.getElementById('current-time').textContent = timeString;
+        }
+
+        // Initialize on load
+        document.addEventListener('DOMContentLoaded', initializeResults);
+    </script>
+</body>
+</html>
